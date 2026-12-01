@@ -2,22 +2,18 @@
 
 
 def mostrar_titulo(func):
-    """ escribe un titulo antes de ejecutar la funcion."""
-    def wrapper(*args, **kwargs):
-        print("\n--- Ejecutando:", func.__name__, "---")
-        resultado = func(*args, **kwargs)
-        return resultado
+    def wrapper(datos):
+        print()
+        func(datos)
     return wrapper
 
 
 def solo_texto(func):
-    """ si escribe un numero donde va un texto, da error."""
-    def wrapper(*args, **kwargs):
-        texto = func(*args, **kwargs)
-        if texto.isdigit():
-            print("Error: aquí tiene que ser texto, no numero.")
-            return None
-        return texto
+    def wrapper():
+        texto = func()
+        if not texto.isdigit():
+            return texto
+        print("Error: escribe un texto.")
     return wrapper
 
 
@@ -31,7 +27,7 @@ def pedir_nombre():
 def insertar_elemento(datos):
     """Pide nombre y precio y añade el producto a la lista."""
     nombre = pedir_nombre()
-    if nombre is None or nombre == "":
+    if nombre == "":
         print("Nombre no válido.")
         return
     try:
@@ -46,7 +42,7 @@ def insertar_elemento(datos):
 @mostrar_titulo
 def buscar_elemento(datos):
     """Busca un producto por su nombre."""
-    buscado = input("Nombre a buscar: ")
+    buscado = input("buscar: ")
     for producto in datos:
         if producto["nombre"] == buscado:
             print("Encontrado:", producto["nombre"], "-", producto["precio"], "€")
@@ -94,10 +90,10 @@ def main():
     """Menu."""
     datos = []
     while True:
-        print("1. Añadir elemento")
-        print("2. Buscar elemento")
-        print("3. Modificar elemento")
-        print("4. Eliminar elemento")
+        print("1. Añadir ")
+        print("2. Buscar ")
+        print("3. Modificar ")
+        print("4. Eliminar ")
         print("5. Mostrar todos")
         print("6. Salir")
         opcion = input("Elige una opción: ")
