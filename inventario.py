@@ -1,8 +1,8 @@
-"""Inventario de productos con una lista de diccionarios."""
+"""Inventario de productos"""
 
 
 def mostrar_titulo(func):
-    """Decorador: escribe un título antes de ejecutar la función."""
+    """ escribe un titulo antes de ejecutar la funcion."""
     def wrapper(*args, **kwargs):
         print("\n--- Ejecutando:", func.__name__, "---")
         resultado = func(*args, **kwargs)
@@ -11,11 +11,11 @@ def mostrar_titulo(func):
 
 
 def solo_texto(func):
-    """Decorador: si se escribe un número donde va un texto, da error."""
+    """ si escribe un numero donde va un texto, da error."""
     def wrapper(*args, **kwargs):
         texto = func(*args, **kwargs)
         if texto.isdigit():
-            print("Error: aquí tiene que ser texto, no un número.")
+            print("Error: aquí tiene que ser texto, no numero.")
             return None
         return texto
     return wrapper
@@ -37,7 +37,7 @@ def insertar_elemento(datos):
     try:
         precio = float(input("Precio: "))
     except ValueError:
-        print("Error: el precio tiene que ser un número.")
+        print("Error: el precio tiene que ser un numero.")
         return
     datos.append({"nombre": nombre, "precio": precio})
     print("Producto añadido.")
@@ -56,27 +56,27 @@ def buscar_elemento(datos):
 
 @mostrar_titulo
 def modificar_elemento(datos):
-    """Cambia el precio de un producto (se elige por su número)."""
+    """Cambia el precio de un producto."""
     try:
-        numero = int(input("Número de producto: "))
+        numero = int(input("Numero de producto: "))
         producto = datos[numero - 1]
         producto["precio"] = float(input("Nuevo precio: "))
         print("Precio modificado.")
     except ValueError:
-        print("Error: tienes que escribir un número.")
+        print("Error: tienes que escribir un numero.")
     except IndexError:
         print("Error: no existe ese producto.")
 
 
 @mostrar_titulo
 def eliminar_elemento(datos):
-    """Borra un producto de la lista (se elige por su número)."""
+    """Borra un producto de la lista."""
     try:
-        numero = int(input("Número de producto: "))
+        numero = int(input("Numero de producto: "))
         datos.pop(numero - 1)
         print("Producto eliminado.")
     except ValueError:
-        print("Error: tienes que escribir un número.")
+        print("Error: tienes que escribir un numero.")
     except IndexError:
         print("Error: no existe ese producto.")
 
@@ -91,10 +91,10 @@ def mostrar_todos(datos):
 
 
 def main():
-    """Menú que se repite hasta elegir salir."""
+    """Menu."""
     datos = []
     while True:
-        print("\n1. Añadir elemento")
+        print("1. Añadir elemento")
         print("2. Buscar elemento")
         print("3. Modificar elemento")
         print("4. Eliminar elemento")
